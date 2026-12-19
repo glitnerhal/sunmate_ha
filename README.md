@@ -1,3 +1,5 @@
+<img src="custom_components/sunmate_cloud/brand/logo@2x.png" alt="SunMate Cloud" width="300">
+
 # SunMate Cloud for Home Assistant
 
 Unofficial custom integration for the [SunMate.IO](https://sunmate.io) Customer API v1 (cloud). Not affiliated with SunMate.
