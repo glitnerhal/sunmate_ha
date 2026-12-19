@@ -25,7 +25,20 @@ Create it in the SunMate portal under *Integrations → Manage API Tokens* with 
 
 ## Installation
 
-Copy `custom_components/sunmate_cloud` to `/config/custom_components/`, restart Home Assistant and add **SunMate Cloud** under *Settings → Devices & services*.
+**HACS (recommended):** [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=glitnerhal&repository=sunmate_ha&category=integration)
+or add `https://github.com/glitnerhal/sunmate_ha` as a custom repository of type *Integration*. Restart Home Assistant and add **SunMate Cloud** under *Settings → Devices & services*.
+
+**Manual:** copy `custom_components/sunmate_cloud` to `/config/custom_components/` and restart.
+
+## Blueprint: SunMate notifications as push
+
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fglitnerhal%2Fsunmate_ha%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsunmate_cloud%2Fnotifikationer.yaml)
+
+Sends new SunMate notifications to a phone with the Home Assistant app. Notifications that can be dismissed get a *Mark as read* button, which dismisses exactly that notification at SunMate and clears the push. The texts are in Danish and can be changed in the blueprint inputs.
+
+## Example dashboard
+
+[`examples/dashboard.yaml`](examples/dashboard.yaml) is a clean dashboard that only uses this integration's entities. Paste it into a new dashboard with the raw configuration editor. The entity IDs are the Danish defaults; if your entity IDs differ (another language, or the device is in an area), search and replace `sunmate_cloud_` with your prefix.
 
 ---
 
@@ -33,9 +46,13 @@ Copy `custom_components/sunmate_cloud` to `/config/custom_components/`, restart 
 
 Uofficiel integration til SunMate.IO Customer API v1. Den har ingen tilknytning til SunMate.
 
-**Installation:** Kopiér `custom_components/sunmate_cloud` til `/config/custom_components/`, genstart Home Assistant og tilføj **SunMate Cloud** under *Indstillinger → Enheder og tjenester*.
+**Installation:** Tilføj `https://github.com/glitnerhal/sunmate_ha` i HACS som brugerdefineret repository af typen *Integration* (eller brug knappen øverst), genstart Home Assistant og tilføj **SunMate Cloud** under *Indstillinger → Enheder og tjenester*. Uden HACS kan du kopiere `custom_components/sunmate_cloud` til `/config/custom_components/`.
 
 **Token:** Lav det i SunMate-portalen under *Integrations → Manage API Tokens* med rettighederne `assets:read`, `live_dashboard:read`, `notifications:read` og `notifications:dismiss`.
+
+**Beskeder som push:** [Importér blueprintet](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fglitnerhal%2Fsunmate_ha%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsunmate_cloud%2Fnotifikationer.yaml). Det sender SunMates beskeder til din telefon med knappen *Marker som læst*, som markerer netop den besked som læst hos SunMate.
+
+**Eksempel-dashboard:** [`examples/dashboard.yaml`](examples/dashboard.yaml) bruger kun integrationens egne entiteter. Indsæt det i et nyt dashboard via den rå konfigurationseditor. Ligger SunMate Cloud-enheden i et område, starter dine entitets-id'er med områdets navn: søg-og-erstat `sunmate_cloud_` med fx `teknik_sunmate_cloud_`.
 
 Integrationen er oversat til dansk og engelsk.
 

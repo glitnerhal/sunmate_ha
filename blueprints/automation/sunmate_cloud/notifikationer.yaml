@@ -1,0 +1,83 @@
+blueprint:
+  name: SunMate Cloud – beskeder som push
+  description: >-
+    Sender nye beskeder fra SunMate som push til en telefon med Home Assistant-appen.
+    Beskeder, der kan afvises, får knappen "Marker som læst", som markerer netop den
+    besked som læst hos SunMate. Kræver integrationen SunMate Cloud.
+  domain: automation
+  author: glitnerhal
+  homeassistant:
+    min_version: "2026.6.0"
+  source_url: https://github.com/glitnerhal/sunmate_ha/blob/main/blueprints/automation/sunmate_cloud/notifikationer.yaml
+  input:
+    telefon:
+      name: Telefon
+      description: Telefonen, der skal have beskederne (Home Assistant-appen).
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    titel:
+      name: Titel
+      description: Overskrift på push-beskeden.
+      default: Besked fra SunMate
+      selector:
+        text:
+    knaptekst:
+      name: Tekst på knappen
+      default: Marker som læst
+      selector:
+        text:
+
+mode: queued
+max: 10
+
+variables:
+  titel: !input titel
+  knaptekst: !input knaptekst
+
+triggers:
+  - trigger: event
+    event_type: sunmate_cloud_notification
+    id: ny
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: knap
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: ny
+        sequence:
+          - variables:
+              besked: "{{ trigger.event.data }}"
+              tekst: "{{ besked.description or besked.subject or 'Ny besked fra SunMate' }}"
+              knapper: >-
+                {{ [] if besked.severity == 4 or besked.id is none
+                   else [{'action': 'SUNMATE_AFVIS_' ~ besked.id, 'title': knaptekst}] }}
+          - domain: mobile_app
+            type: notify
+            device_id: !input telefon
+            title: "{{ besked.subject if besked.description and besked.subject else titel }}"
+            message: "{{ tekst }}"
+            data:
+              tag: "sunmate_{{ besked.id }}"
+              group: sunmate
+              actions: "{{ knapper }}"
+      - conditions:
+          - condition: trigger
+            id: knap
+          - condition: template
+            value_template: "{{ (trigger.event.data.action | default('')).startswith('SUNMATE_AFVIS_') }}"
+        sequence:
+          - action: sunmate_cloud.dismiss_notifications
+            data:
+              ids:
+                - "{{ trigger.event.data.action | replace('SUNMATE_AFVIS_', '') | int }}"
+          - domain: mobile_app
+            type: notify
+            device_id: !input telefon
+            message: clear_notification
+            data:
+              tag: "sunmate_{{ trigger.event.data.action | replace('SUNMATE_AFVIS_', '') }}"

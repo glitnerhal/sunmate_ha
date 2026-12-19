@@ -1,0 +1,147 @@
+# Eksempel-dashboard til SunMate Cloud – kun integrationens egne entiteter.
+#
+# Brug: Indstillinger → Dashboards → Tilføj dashboard → "Ny tom fra bunden",
+# åbn det, vælg ⋮ → Rediger dashboard → ⋮ → Rå konfigurationseditor, og indsæt filen.
+#
+# Entitets-id'erne er dem, HA laver på dansk, når enheden ikke har et område.
+# Har du lagt SunMate Cloud-enheden i et område (fx "Teknik"), starter id'erne
+# med områdets navn: søg-og-erstat "sunmate_cloud_" med fx "teknik_sunmate_cloud_".
+# Batteri-, sol- og neteffekt er slået fra som standard; slå dem til under enheden,
+# hvis du vil se dem, eller brug din inverters egen integration.
+
+title: SunMate
+views:
+  - title: SunMate
+    path: sunmate
+    icon: mdi:solar-power-variant
+    type: sections
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: binary_sensor.sunmate_cloud_forbindelse_til_inverter
+        show_name: false
+      - type: entity
+        entity: sensor.sunmate_cloud_seneste_opdatering
+        show_name: false
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lige nu
+            heading_style: title
+            icon: mdi:flash-outline
+          - type: tile
+            entity: sensor.sunmate_cloud_status
+            name: Status
+          - type: tile
+            entity: sensor.sunmate_cloud_styring
+            name: Styring
+          - type: tile
+            entity: sensor.sunmate_cloud_prisniveau
+            name: Prisniveau
+          - type: tile
+            entity: sensor.sunmate_cloud_spotpris
+            name: Spotpris
+          - type: tile
+            entity: binary_sensor.sunmate_cloud_solsalg
+            name: Solsalg
+          - type: tile
+            entity: binary_sensor.sunmate_cloud_netladning
+            name: Netladning
+          - type: tile
+            entity: binary_sensor.sunmate_cloud_batteri_til_net
+            name: Batteri til net
+          - type: tile
+            entity: binary_sensor.sunmate_cloud_systemydelse
+            name: Systemydelse
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Økonomi i dag
+            heading_style: title
+            icon: mdi:cash-multiple
+          - type: tile
+            entity: sensor.sunmate_cloud_sparet_i_dag
+            name: Sparet
+          - type: tile
+            entity: sensor.sunmate_cloud_afkast_i_dag
+            name: Afkast
+          - type: tile
+            entity: sensor.sunmate_cloud_afkastprognose
+            name: Forventet afkast
+            grid_options:
+              columns: 12
+          - type: heading
+            heading: Prognose
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.sunmate_cloud_solprognose_i_dag
+            name: Sol i dag
+          - type: tile
+            entity: sensor.sunmate_cloud_forbrugsprognose_i_dag
+            name: Forbrug i dag
+          - type: heading
+            heading: Strømmen i dag kom fra
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.sunmate_cloud_energimiks_sol
+            name: Sol
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.sunmate_cloud_energimiks_batteri
+            name: Batteri
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.sunmate_cloud_energimiks_net
+            name: Elnet
+            grid_options:
+              columns: 4
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Elbil
+            heading_style: title
+            icon: mdi:ev-station
+          - type: tile
+            entity: sensor.sunmate_cloud_ladetilstand
+            name: Ladetilstand
+          - type: tile
+            entity: sensor.sunmate_cloud_ladeeffekt
+            name: Ladeeffekt
+          - type: heading
+            heading: Beskeder fra SunMate
+            heading_style: title
+            icon: mdi:bell-outline
+          - type: tile
+            entity: sensor.sunmate_cloud_ulaeste_notifikationer
+            name: Ulæste
+          - type: tile
+            entity: button.sunmate_cloud_marker_notifikationer_som_laest
+            name: Marker som læst
+            icon: mdi:bell-check-outline
+          - type: tile
+            entity: sensor.sunmate_cloud_seneste_notifikation
+            name: Seneste besked
+            grid_options:
+              columns: 12
+
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Spotpris og ladning, seneste døgn
+            heading_style: title
+            icon: mdi:chart-line
+          - type: history-graph
+            hours_to_show: 24
+            grid_options:
+              columns: full
+            entities:
+              - entity: sensor.sunmate_cloud_spotpris
+                name: Spotpris
+              - entity: sensor.sunmate_cloud_ladeeffekt
+                name: Ladeeffekt
