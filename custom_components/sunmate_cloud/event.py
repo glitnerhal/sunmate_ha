@@ -39,8 +39,9 @@ class SunMateNotificationEvent(SunMateEntity, EventEntity):
             {
                 "id": item.get("id"),
                 "subject": item.get("subject"),
-                "message": item.get("message") or item.get("body"),
+                "description": item.get("description") or item.get("message"),
                 "severity": item.get("severity"),
+                "alert_type": item.get("alert_type"),
                 "permanent": item.get("severity") == SEVERITY_PERMANENT,
             },
         )

@@ -68,7 +68,9 @@
           "stop": "Stoppet",
           "stopped": "Stoppet",
           "off": "Slukket",
-          "solar_charge": "Solladning"
+          "solar_charge": "Solladning",
+          "scheduled_charge": "Planlagt",
+          "stop_charging": "Stoppet"
         }
       },
       "charger_power": {

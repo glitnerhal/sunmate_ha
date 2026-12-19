@@ -68,7 +68,9 @@
           "stop": "Stopped",
           "stopped": "Stopped",
           "off": "Off",
-          "solar_charge": "Solar"
+          "solar_charge": "Solar",
+          "scheduled_charge": "Scheduled",
+          "stop_charging": "Stopped"
         }
       },
       "charger_power": {

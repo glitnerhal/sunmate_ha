@@ -106,7 +106,7 @@ async def test_new_notification_fires_event(hass, aioclient_mock):
     events = []
     hass.bus.async_listen(EVENT_NOTIFICATION, lambda e: events.append(e))
     noti = copy.deepcopy(NOTI)
-    noti["notifications"].insert(0, {"id": 13, "subject": "Inverter offline", "severity": 3})
+    noti["notifications"].insert(0, {"id": 13, "subject": "Inverter offline", "description": "No data for 15 minutes", "severity": 3, "alert_type": "inverter"})
     mock_api(aioclient_mock, noti=noti)
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=6))
     await hass.async_block_till_done()
@@ -114,6 +114,9 @@ async def test_new_notification_fires_event(hass, aioclient_mock):
     ev = hass.states.get("event.sunmate_cloud_notification")
     assert ev.attributes["event_type"] == "notification"
     assert ev.attributes["subject"] == "Inverter offline"
+    assert ev.attributes["description"] == "No data for 15 minutes"
+    assert ev.attributes["alert_type"] == "inverter"
+    assert events[0].data["description"] == "No data for 15 minutes"
 
 
 async def test_new_api_field_detected(hass, aioclient_mock):

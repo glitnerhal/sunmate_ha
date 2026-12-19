@@ -268,6 +268,7 @@ def _notification_summary(n: dict[str, Any]) -> dict[str, Any]:
         "id": n.get("id"),
         "subject": n.get("subject"),
         "severity": n.get("severity"),
+        "alert_type": n.get("alert_type"),
         "created": n.get("created_at") or n.get("created"),
     }
 
@@ -302,4 +303,4 @@ class SunMateLatestNotificationSensor(SunMateEntity, SensorEntity):
         if not items:
             return None
         n = items[0]
-        return {**_notification_summary(n), "message": n.get("message") or n.get("body")}
+        return {**_notification_summary(n), "description": n.get("description") or n.get("message")}
