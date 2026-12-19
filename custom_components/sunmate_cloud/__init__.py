@@ -7,7 +7,7 @@ import voluptuous as vol
 from homeassistant.const import CONF_API_TOKEN, Platform
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
@@ -30,6 +30,9 @@ from .coordinator import (
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.EVENT, Platform.SENSOR]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+# Nøgler for entiteter, der er fjernet. "timeline" (0.1.2) viste kun historiske målinger.
+RETIRED_KEYS = ("timeline",)
 
 DISMISS_SCHEMA = vol.Schema(
     {
@@ -94,8 +97,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: SunMateConfigEntry) -> b
     entry.runtime_data = SunMateRuntimeData(
         api=api, asset_id=asset_id, live=live, notifications=notifications
     )
+    _remove_retired_entities(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+def _remove_retired_entities(hass: HomeAssistant, entry: SunMateConfigEntry) -> None:
+    """Fjern entiteter fra ældre versioner, som integrationen ikke længere laver."""
+    registry = er.async_get(hass)
+    for reg_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if any(reg_entry.unique_id.endswith(f"_{key}") for key in RETIRED_KEYS):
+            registry.async_remove(reg_entry.entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SunMateConfigEntry) -> bool:

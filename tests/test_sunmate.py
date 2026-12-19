@@ -203,3 +203,15 @@ async def test_api_error_flag(hass, aioclient_mock):
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=2))
     await hass.async_block_till_done()
     assert hass.states.get("sensor.sunmate_cloud_status").state == "unavailable"
+
+
+async def test_retired_timeline_entity_removed(hass, aioclient_mock):
+    mock_api(aioclient_mock)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=ASSET, data={CONF_API_TOKEN: "abc", "asset_id": ASSET})
+    entry.add_to_hass(hass)
+    reg = er.async_get(hass)
+    old = reg.async_get_or_create("sensor", DOMAIN, f"{ASSET}_timeline", config_entry=entry)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert reg.async_get(old.entity_id) is None
+    assert reg.async_get_entity_id("sensor", DOMAIN, f"{ASSET}_status") is not None
