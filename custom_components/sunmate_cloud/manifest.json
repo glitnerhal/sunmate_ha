@@ -1,7 +1,9 @@
 {
   "domain": "sunmate_cloud",
   "name": "SunMate Cloud",
-  "codeowners": ["@glitnerhal"],
+  "codeowners": [
+    "@glitnerhal"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/glitnerhal/sunmate_ha",
@@ -9,5 +11,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/glitnerhal/sunmate_ha/issues",
   "requirements": [],
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

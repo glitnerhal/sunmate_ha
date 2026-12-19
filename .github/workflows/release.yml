@@ -18,7 +18,7 @@ jobs:
         id: v
         run: echo "version=$(jq -r .version custom_components/sunmate_cloud/manifest.json)" >> "$GITHUB_OUTPUT"
       - name: Build zip
-        run: cd custom_components && zip -r ../sunmate_cloud.zip sunmate_cloud -x '*/__pycache__/*'
+        run: cd custom_components/sunmate_cloud && zip -r ../../sunmate_cloud.zip . -x '*/__pycache__/*'
       - name: Create release if missing
         env:
           GH_TOKEN: ${{ github.token }}

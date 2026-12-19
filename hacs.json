@@ -1,7 +1,5 @@
 {
   "name": "SunMate Cloud",
   "render_readme": true,
-  "homeassistant": "2026.6.0",
-  "zip_release": true,
-  "filename": "sunmate_cloud.zip"
+  "homeassistant": "2026.6.0"
 }
