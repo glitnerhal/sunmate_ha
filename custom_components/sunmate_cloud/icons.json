@@ -1,0 +1,84 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:information-outline"
+      },
+      "control_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "charger_mode": {
+        "default": "mdi:ev-station"
+      },
+      "solar_forecast_today": {
+        "default": "mdi:solar-power-variant"
+      },
+      "consumption_forecast_today": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "spot_price": {
+        "default": "mdi:cash"
+      },
+      "price_level": {
+        "default": "mdi:cash-multiple",
+        "state": {
+          "low": "mdi:arrow-down-bold",
+          "high": "mdi:arrow-up-bold"
+        }
+      },
+      "energy_mix_solar": {
+        "default": "mdi:solar-power"
+      },
+      "energy_mix_battery": {
+        "default": "mdi:home-battery"
+      },
+      "energy_mix_grid": {
+        "default": "mdi:transmission-tower"
+      },
+      "api_fields": {
+        "default": "mdi:api"
+      },
+      "notifications_unread": {
+        "default": "mdi:bell-outline"
+      },
+      "latest_notification": {
+        "default": "mdi:message-alert-outline"
+      }
+    },
+    "binary_sensor": {
+      "solar_sell": {
+        "default": "mdi:solar-power",
+        "state": {
+          "on": "mdi:cash-plus"
+        }
+      },
+      "grid_charge": {
+        "default": "mdi:battery-charging-outline"
+      },
+      "battery_to_grid": {
+        "default": "mdi:battery-arrow-up-outline"
+      },
+      "ancillary_service": {
+        "default": "mdi:transmission-tower"
+      },
+      "ancillary_service_activated": {
+        "default": "mdi:transmission-tower-export"
+      }
+    },
+    "button": {
+      "dismiss_notifications": {
+        "default": "mdi:bell-check-outline"
+      }
+    },
+    "event": {
+      "notification": {
+        "default": "mdi:bell-ring-outline"
+      }
+    }
+  },
+  "services": {
+    "dismiss_notifications": {
+      "service": "mdi:bell-check-outline"
+    }
+  }
+}

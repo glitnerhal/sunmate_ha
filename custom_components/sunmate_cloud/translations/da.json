@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SunMate Cloud",
+        "description": "Lav et API-token i SunMate-portalen under Integrations → Manage API Tokens. Det skal have assets:read, live_dashboard:read, notifications:read og notifications:dismiss.",
+        "data": {
+          "api_token": "API-token"
+        }
+      },
+      "asset": {
+        "title": "Vælg anlæg",
+        "data": {
+          "asset_id": "Anlæg"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nyt SunMate-token",
+        "description": "SunMate afviste tokenet. Indtast et nyt.",
+        "data": {
+          "api_token": "API-token"
+        }
+      },
+      "asset_id": {
+        "title": "Anlægs-id",
+        "description": "Anlægget kunne ikke findes automatisk. Indsæt anlægs-id'et (asset_id), som du finder i SunMate-portalen, eller giv tokenet rettigheden assets:read og prøv igen.",
+        "data": {
+          "asset_id": "Anlægs-id (asset_id)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "SunMate afviste tokenet. Tjek at hele tokenet er kopieret, og at det har live_dashboard:read og notifications:read.",
+      "cannot_connect": "Kunne ikke kontakte SunMate.",
+      "no_assets": "Tokenet kan ikke se nogen anlæg.",
+      "wrong_account": "Tokenet hører ikke til samme anlæg."
+    },
+    "abort": {
+      "already_configured": "Anlægget er allerede sat op.",
+      "reauth_successful": "Tokenet er opdateret."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "control_mode": {
+        "name": "Styring",
+        "state": {
+          "load_first": "Forbrug først",
+          "export_first": "Eksport først",
+          "battery_first": "Batteri først",
+          "selling_first": "Salg først",
+          "zero_export_to_load": "Nul-eksport til forbrug",
+          "zero_export_to_ct": "Nul-eksport til CT"
+        }
+      },
+      "charger_mode": {
+        "name": "Ladetilstand",
+        "state": {
+          "scheduled_price_charge": "Planlagt efter pris",
+          "smart": "Smart",
+          "smart_charge": "Smart",
+          "always": "Altid",
+          "always_charge": "Altid",
+          "scheduled": "Planlagt",
+          "stop": "Stoppet",
+          "stopped": "Stoppet",
+          "off": "Slukket",
+          "solar_charge": "Solladning"
+        }
+      },
+      "charger_power": {
+        "name": "Ladeeffekt"
+      },
+      "charger_max_current": {
+        "name": "Lader maks. strøm"
+      },
+      "battery_soc": {
+        "name": "Batteri"
+      },
+      "battery_power": {
+        "name": "Batterieffekt"
+      },
+      "solar_power": {
+        "name": "Soleffekt"
+      },
+      "grid_power": {
+        "name": "Neteffekt"
+      },
+      "solar_forecast_today": {
+        "name": "Solprognose i dag"
+      },
+      "consumption_forecast_today": {
+        "name": "Forbrugsprognose i dag"
+      },
+      "spot_price": {
+        "name": "Spotpris"
+      },
+      "price_level": {
+        "name": "Prisniveau",
+        "state": {
+          "low": "Lav",
+          "medium": "Mellem",
+          "high": "Høj"
+        }
+      },
+      "saved_today": {
+        "name": "Sparet i dag"
+      },
+      "roi_today": {
+        "name": "Afkast i dag"
+      },
+      "roi_today_pct": {
+        "name": "Afkast i dag (SunMate %)"
+      },
+      "roi_forecast": {
+        "name": "Afkastprognose"
+      },
+      "energy_mix_solar": {
+        "name": "Energimiks sol"
+      },
+      "energy_mix_battery": {
+        "name": "Energimiks batteri"
+      },
+      "energy_mix_grid": {
+        "name": "Energimiks net"
+      },
+      "last_update": {
+        "name": "Seneste opdatering"
+      },
+      "api_fields": {
+        "name": "API-felter"
+      },
+      "notifications_unread": {
+        "name": "Ulæste notifikationer"
+      },
+      "latest_notification": {
+        "name": "Seneste notifikation"
+      }
+    },
+    "binary_sensor": {
+      "solar_sell": {
+        "name": "Solsalg"
+      },
+      "grid_charge": {
+        "name": "Netladning"
+      },
+      "battery_to_grid": {
+        "name": "Batteri til net"
+      },
+      "ancillary_service": {
+        "name": "Systemydelse"
+      },
+      "ancillary_service_activated": {
+        "name": "Systemydelse aktiveret"
+      },
+      "inverter_connection": {
+        "name": "Forbindelse til inverter"
+      }
+    },
+    "button": {
+      "dismiss_notifications": {
+        "name": "Marker notifikationer som læst"
+      }
+    },
+    "event": {
+      "notification": {
+        "name": "Notifikation",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "notification": "Ny notifikation"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "dismiss_notifications": {
+      "name": "Marker notifikationer som læst",
+      "description": "Afviser SunMate-notifikationer. Uden id'er afvises alle, der ikke er permanente.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SunMate-opsætning",
+          "description": "Kun denne opsætning."
+        },
+        "ids": {
+          "name": "Notifikations-id'er",
+          "description": "Bestemte id'er der skal afvises."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SunMate Cloud",
+        "description": "Create an API token in the SunMate portal under Integrations → Manage API Tokens. It needs assets:read, live_dashboard:read, notifications:read and notifications:dismiss.",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "asset": {
+        "title": "Choose system",
+        "data": {
+          "asset_id": "System"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New SunMate token",
+        "description": "SunMate rejected the token. Enter a new one.",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "asset_id": {
+        "title": "System ID",
+        "description": "The system could not be found automatically. Enter its asset_id from the SunMate portal, or give the token the assets:read permission and try again.",
+        "data": {
+          "asset_id": "Asset ID"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "SunMate rejected the token. Check the whole token was copied and that it has live_dashboard:read and notifications:read.",
+      "cannot_connect": "Could not reach SunMate.",
+      "no_assets": "The token sees no systems.",
+      "wrong_account": "This token does not belong to the same system."
+    },
+    "abort": {
+      "already_configured": "This system is already set up.",
+      "reauth_successful": "The token has been updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "control_mode": {
+        "name": "Control mode",
+        "state": {
+          "load_first": "Load first",
+          "export_first": "Export first",
+          "battery_first": "Battery first",
+          "selling_first": "Selling first",
+          "zero_export_to_load": "Zero export to load",
+          "zero_export_to_ct": "Zero export to CT"
+        }
+      },
+      "charger_mode": {
+        "name": "Charger mode",
+        "state": {
+          "scheduled_price_charge": "Scheduled (price)",
+          "smart": "Smart",
+          "smart_charge": "Smart",
+          "always": "Always",
+          "always_charge": "Always",
+          "scheduled": "Scheduled",
+          "stop": "Stopped",
+          "stopped": "Stopped",
+          "off": "Off",
+          "solar_charge": "Solar"
+        }
+      },
+      "charger_power": {
+        "name": "Charger power"
+      },
+      "charger_max_current": {
+        "name": "Charger max current"
+      },
+      "battery_soc": {
+        "name": "Battery"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "solar_power": {
+        "name": "Solar power"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "solar_forecast_today": {
+        "name": "Solar forecast today"
+      },
+      "consumption_forecast_today": {
+        "name": "Consumption forecast today"
+      },
+      "spot_price": {
+        "name": "Spot price"
+      },
+      "price_level": {
+        "name": "Price level",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "saved_today": {
+        "name": "Saved today"
+      },
+      "roi_today": {
+        "name": "Return today"
+      },
+      "roi_today_pct": {
+        "name": "Return today (SunMate %)"
+      },
+      "roi_forecast": {
+        "name": "Return forecast"
+      },
+      "energy_mix_solar": {
+        "name": "Energy mix solar"
+      },
+      "energy_mix_battery": {
+        "name": "Energy mix battery"
+      },
+      "energy_mix_grid": {
+        "name": "Energy mix grid"
+      },
+      "last_update": {
+        "name": "Last update"
+      },
+      "api_fields": {
+        "name": "API fields"
+      },
+      "notifications_unread": {
+        "name": "Unread notifications"
+      },
+      "latest_notification": {
+        "name": "Latest notification"
+      }
+    },
+    "binary_sensor": {
+      "solar_sell": {
+        "name": "Solar sell"
+      },
+      "grid_charge": {
+        "name": "Grid charging"
+      },
+      "battery_to_grid": {
+        "name": "Battery to grid"
+      },
+      "ancillary_service": {
+        "name": "Ancillary service"
+      },
+      "ancillary_service_activated": {
+        "name": "Ancillary service activated"
+      },
+      "inverter_connection": {
+        "name": "Inverter connection"
+      }
+    },
+    "button": {
+      "dismiss_notifications": {
+        "name": "Mark notifications as read"
+      }
+    },
+    "event": {
+      "notification": {
+        "name": "Notification",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "notification": "New notification"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "dismiss_notifications": {
+      "name": "Mark notifications as read",
+      "description": "Dismisses SunMate notifications. Without IDs, all non-permanent ones are dismissed.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SunMate setup",
+          "description": "Only this setup."
+        },
+        "ids": {
+          "name": "Notification IDs",
+          "description": "Specific IDs to dismiss."
+        }
+      }
+    }
+  }
+}
